@@ -1,0 +1,15 @@
+{
+  "tests/cognition/test_cognition.py": true,
+  "tests/governance/test_governance.py": true,
+  "tests/interfaces/test_initerfaces.py": true,
+  "tests/interfaces/test_initerface.py": true,
+  "tests/governance/test_g2_strictness.py": true,
+  "tests/memory/test_memory.py": true,
+  "tests/runtime/test_runtime.py": true,
+  "tests/cognition/test_generator.py": true,
+  "tests/cognition/test_llm_generator.py": true,
+  "tests/cognition/test_selector.py": true,
+  "tests/core/test_executor.py": true,
+  "tests/core/test_policy.py": true,
+  "tests/governance/test_g3_semantics.py": true
+}

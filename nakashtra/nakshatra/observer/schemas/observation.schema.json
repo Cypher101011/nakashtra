@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "obs.v1",
+  "title": "Canonical Observation",
+  "description": "Immutable observation of system behavior - ground truth only, no inference",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "schema_version",
+    "kind",
+    "subject",
+    "event",
+    "timestamp_utc",
+    "monotonic_ns",
+    "source",
+    "provenance"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "description": "Deterministic SHA256 hash of canonical payload + provenance",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "schema_version": {
+      "type": "string",
+      "description": "Schema version for evolution",
+      "const": "obs.v1"
+    },
+    "kind": {
+      "type": "string",
+      "description": "Type of observation",
+      "enum": [
+        "function_call",
+        "function_return",
+        "exception",
+        "state_change",
+        "resource_usage",
+        "custom"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "description": "What is being observed (module, function, entity)"
+    },
+    "event": {
+      "type": "string",
+      "description": "What happened (call, return, error, change)"
+    },
+    "inputs": {
+      "type": ["object", "null"],
+      "description": "Input parameters (sanitized)"
+    },
+    "outputs": {
+      "type": ["object", "null"],
+      "description": "Output values (sanitized)"
+    },
+    "state_before": {
+      "type": ["object", "null"],
+      "description": "State snapshot before event"
+    },
+    "state_after": {
+      "type": ["object", "null"],
+      "description": "State snapshot after event"
+    },
+    "duration_ns": {
+      "type": ["integer", "null"],
+      "description": "Duration in nanoseconds (for paired call/return)",
+      "minimum": 0
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "description": "UTC timestamp in ISO 8601 format",
+      "format": "date-time"
+    },
+    "monotonic_ns": {
+      "type": "integer",
+      "description": "Monotonic clock in nanoseconds for ordering",
+      "minimum": 0
+    },
+    "call_stack": {
+      "type": ["array", "null"],
+      "description": "Call stack trace (optional)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string",
+      "description": "Source system/module that generated observation"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Confidence in observation accuracy (1.0 for raw observations)",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1.0
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Provenance for audit trail",
+      "required": ["producer_id", "observer_version", "ingest_seq"],
+      "properties": {
+        "producer_id": {
+          "type": "string",
+          "description": "ID of producer (host:process:thread)"
+        },
+        "observer_version": {
+          "type": "string",
+          "description": "Version of observer code"
+        },
+        "ingest_seq": {
+          "type": "integer",
+          "description": "Monotonic sequence number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "trace_id": {
+      "type": ["string", "null"],
+      "description": "Optional distributed trace ID"
+    },
+    "tags": {
+      "type": ["object", "null"],
+      "description": "Optional metadata tags",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
